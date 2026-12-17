@@ -29,6 +29,7 @@ Detect the user's intent and automatically engage the appropriate mode:
 1. **SHAPE MODE (New UI / Feature / Flow Design)** — *Default before writing new UI code.*
    - Define the user's core goal, map the shortest Happy Path, set a strict Click/Field Budget, specify all **6 Mandatory UI States**, verify RTL/A11y constraints, and only then produce the design or code.
 2. **AUDIT MODE (Reviewing Existing Code, Wireframes, or Screens)** — *When asked to review, critique, or fix UX.*
+   - First run the bundled zero-dependency static auditor `python3 scripts/audit-ui.py <target-dir>` (relative to this skill's directory) when auditing code files to capture exact `file:line` RTL, BiDi, typography, and WCAG 2.2 AA violations.
    - Count actual clicks, fields, and friction points ("count, don't guess"). Output a prioritized audit (`P0` to `P3`) tied to specific heuristics/rules with concrete, drop-in code fixes.
 3. **DISTILL MODE (Simplification & De-cluttering)** — *When a UI feels crowded, confusing, or heavy.*
    - Cut at least 30% of visual noise, collapse redundant steps, convert unnecessary modals into inline edits or Undo toasts, and apply Progressive Disclosure.
@@ -214,7 +215,7 @@ When designing or auditing Persian (`fa-IR`) or RTL interfaces, treat RTL as a *
 - **Smart Numeral Handling (Zero Friction Rule):**
   - Display Persian numerals (`۰-۹`) consistently in Persian prose, dates, KPIs, and prices with thousand separators and explicit currency unit (`۱,۲۵۰,۰۰۰ تومان` — never ambiguous bare numbers; clarify تومان vs ریال explicitly).
   - **Input Normalization:** Every numeric input MUST silently accept Persian (`۰-۹`), Arabic (`٠-٩`), and Latin (`0-9`) digits and normalize them automatically on change/paste. Never reject a user's input just because their keyboard is in Persian or English!
-- **Proper ZWNJ (نیم‌فاصله `\u200C`):** Enforce correct Persian orthography in UI copy (`می‌شود`, `ذخیره‌سازی`, `درخواست‌ها`, `پیش‌فرض`) and avoid stiff robotic translations (use natural Persian like `ذخیره تغییرات` instead of `ثبت اطلاعات فرم`).
+- **Proper ZWNJ (نیم‌فاصله `\u200C`):** Enforce correct Persian orthography in UI copy (`می‌شود`, `ذخیره‌سازی`, `درخواست‌ها`, `پیش‌فرض`) and avoid stiff robotic translations (use natural Persian like `ذخیره تغییرات` instead of `ثبت اطلاعات فرم`). Read `references/persian-microcopy.md` for ready-to-use natural Persian copy across all 6 UI states, 3-part errors, Undo toasts, and Jalali presets.
 
 ### D. Jalali (Shamsi) Calendar & Time UX
 - Use native **Jalali calendar** pickers with **Saturday (`شنبه`)** as the first day of the week and **Friday (`جمعه`)** clearly styled as the weekend.

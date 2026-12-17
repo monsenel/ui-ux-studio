@@ -1,91 +1,471 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="light" data-style="minimal" data-accent="indigo">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>پیش‌نمایش زنده سبک‌های UI</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <title>UI/UX Studio — Interactive Style Playground</title>
   <style>
-    body { font-family: 'Vazirmatn', sans-serif; }
-    .neu-card { background: #e8ecf1; box-shadow: 8px 8px 16px #c5cbd3, -8px -8px 16px #ffffff; }
-    .clay-card { background: #fff5f7; border-radius: 28px; box-shadow: 12px 12px 24px rgba(244,114,182,0.18), inset -6px -6px 12px rgba(244,114,182,0.15), inset 6px 6px 12px #ffffff; }
-    .brutal-card { background: #fef08a; border: 3px solid #111827; box-shadow: 6px 6px 0px #111827; }
+    :root {
+      --font-fa: 'Vazirmatn', 'IRANSansX', 'Segoe UI', Tahoma, system-ui, -apple-system, sans-serif;
+      --font-en: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #4338ca;
+      --accent-hover: #3730a3;
+      --accent-soft: #eef2ff;
+      --accent-text: #ffffff;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --radius: 16px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --border-w: 1px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #273449;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Accent palettes (WCAG AA >= 4.5:1 with white text) */
+    [data-accent="indigo"] { --accent: #4338ca; --accent-hover: #3730a3; }
+    [data-accent="emerald"] { --accent: #047857; --accent-hover: #065f46; }
+    [data-accent="rose"] { --accent: #be123c; --accent-hover: #9f1239; }
+    [data-accent="slate"] { --accent: #0f172a; --accent-hover: #1e293b; }
+    [data-theme="dark"][data-accent="slate"] { --accent: #e2e8f0; --accent-hover: #cbd5e1; --accent-text: #0f172a; }
+
+    /* Visual Styles */
+    [data-style="glass"] .preview-canvas {
+      background: linear-gradient(135deg, #312e81 0%, #4338ca 48%, #0284c7 100%);
+      color: #ffffff;
+    }
+    [data-style="glass"] .p-card {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      box-shadow: 0 8px 32px rgba(15, 23, 42, 0.22);
+    }
+    [data-style="glass"] .p-muted { color: rgba(255, 255, 255, 0.85); }
+    [data-style="glass"] .p-input {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+    [data-style="glass"] .p-input::placeholder { color: rgba(255, 255, 255, 0.72); }
+
+    [data-style="neumorphism"] .preview-canvas { background: #e8ecf1; color: #1e293b; }
+    [data-theme="dark"][data-style="neumorphism"] .preview-canvas { background: #1a2232; color: #f1f5f9; }
+    [data-style="neumorphism"] .p-card {
+      background: #e8ecf1;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 8px 8px 16px #c5cbd3, -8px -8px 16px #ffffff;
+      color: #1e293b;
+    }
+    [data-theme="dark"][data-style="neumorphism"] .p-card {
+      background: #1a2232;
+      box-shadow: 8px 8px 16px #111723, -8px -8px 16px #232d41;
+      color: #f1f5f9;
+    }
+
+    [data-style="clay"] .preview-canvas { background: #fdf2f8; }
+    [data-theme="dark"][data-style="clay"] .preview-canvas { background: #1e1624; }
+    [data-style="clay"] .p-card {
+      background: #fff7fa;
+      border: 1px solid rgba(244, 114, 182, 0.25);
+      border-radius: 26px;
+      box-shadow: 10px 10px 22px rgba(190, 24, 93, 0.14), inset -5px -5px 10px rgba(244, 114, 182, 0.14), inset 5px 5px 10px #ffffff;
+      color: #1f2937;
+    }
+    [data-theme="dark"][data-style="clay"] .p-card {
+      background: #2b1f33;
+      border-color: rgba(244, 114, 182, 0.25);
+      box-shadow: 10px 10px 22px rgba(0, 0, 0, 0.4), inset 4px 4px 10px rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+    }
+
+    [data-style="brutal"] .preview-canvas { background: #fef9c3; color: #0f172a; }
+    [data-style="brutal"] .p-card {
+      background: #ffffff;
+      border: 3px solid #0f172a;
+      border-radius: 8px;
+      box-shadow: 6px 6px 0 #0f172a;
+      color: #0f172a;
+    }
+    [data-style="brutal"] .p-btn-primary {
+      border: 2px solid #0f172a;
+      box-shadow: 3px 3px 0 #0f172a;
+      border-radius: 6px;
+    }
+
+    [data-style="swiss"] .preview-canvas { background: #f8fafc; }
+    [data-theme="dark"][data-style="swiss"] .preview-canvas { background: #090d16; }
+    [data-style="swiss"] .p-card {
+      border-radius: 0;
+      border: 1px solid var(--border);
+      border-top: 4px solid #dc2626;
+      box-shadow: none;
+    }
+    [data-style="swiss"] .p-btn-primary { border-radius: 0; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font-fa);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    html[dir="ltr"] body { font-family: var(--font-en); line-height: 1.55; }
+
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 24px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .title-group h1 { margin: 0; font-size: 1.45rem; font-weight: 800; line-height: 1.4; }
+    .title-group p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+    .controls {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+    }
+    .ctrl { display: flex; flex-direction: column; gap: 6px; }
+    .ctrl label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .ctrl select, .pill-row button {
+      font-family: inherit; font-size: 0.85rem;
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
+      min-height: 40px; cursor: pointer;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-row button.active {
+      background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 700;
+    }
+    button:focus-visible, select:focus-visible, input:focus-visible {
+      outline: 3px solid var(--accent); outline-offset: 2px;
+    }
+
+    .warn-banner {
+      display: none; padding: 12px 16px; border-radius: 12px;
+      background: #fffbeb; border: 1px solid #f59e0b; color: #92400e; font-size: 0.88rem;
+    }
+    [data-theme="dark"] .warn-banner { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+    .warn-banner.show { display: block; }
+
+    .preview-canvas {
+      border-radius: 20px; border: 1px solid var(--border); padding: 24px;
+      background: var(--surface-2); display: grid; gap: 20px; transition: background 0.2s ease;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .main-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+    .p-card {
+      background: var(--surface); border: var(--border-w) solid var(--border);
+      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .p-muted { color: var(--muted); font-size: 0.84rem; margin: 0; }
+    .kpi-val { font-size: 1.65rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 0; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      background: var(--success-soft); color: var(--success);
+    }
+
+    .p-field { display: flex; flex-direction: column; gap: 6px; }
+    .p-field label { font-size: 0.84rem; font-weight: 600; }
+    .p-input {
+      width: 100%; min-height: 44px; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 0.9rem;
+    }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .p-btn-primary {
+      min-height: 44px; padding: 0 18px; border: none; border-radius: 10px;
+      background: var(--accent); color: var(--accent-text); font-family: inherit;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+    .p-btn-primary:hover { background: var(--accent-hover); }
+    .p-btn-secondary {
+      min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 10px;
+      background: transparent; color: inherit; font-family: inherit; font-size: 0.88rem;
+      font-weight: 600; cursor: pointer;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 10px 8px; text-align: start; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    th { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+
+    .contract-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+      display: grid; gap: 12px;
+    }
+    .contract-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    pre {
+      margin: 0; padding: 14px; border-radius: 12px; background: #0f172a; color: #e2e8f0;
+      font-size: 0.84rem; line-height: 1.55; overflow-x: auto; direction: ltr; text-align: left;
+    }
+    .toast {
+      position: fixed; inset-block-end: 20px; inset-inline-end: 20px;
+      background: #0f172a; color: #ffffff; padding: 10px 16px; border-radius: 10px;
+      font-size: 0.86rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 p-6 md:p-10">
-  <div class="max-w-6xl mx-auto space-y-8">
-    <header class="space-y-2">
-      <h1 class="text-2xl font-bold">مقایسه زنده سبک‌های طراحی UI</h1>
-      <p class="text-slate-600 text-sm">سبک مورد نظرت را انتخاب کن و شماره‌اش را در چت بنویس:</p>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div class="title-group">
+        <h1 id="t-title">استودیو پیش‌نمایش زنده UI/UX</h1>
+        <p id="t-sub">سبک بصری، تم، جهت و دیزاین سیستم را زنده تست کنید و قرارداد UI_CONTRACT را مستقیم در چت کپی کنید.</p>
+      </div>
+      <div class="pill-row">
+        <button id="btn-theme" type="button">حالت تیره / روشن</button>
+        <button id="btn-dir" type="button">RTL / LTR</button>
+      </div>
     </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- 1. Minimal + Bento -->
-      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
-        <div class="space-y-2">
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">۱. Minimalism + Bento</span>
-          <h2 class="text-lg font-bold">تمیز، سریع و سازمانی</h2>
-          <p class="text-sm text-slate-500">بهترین انتخاب برای پنل ادمین، داشبورد و کار طولانی‌مدت.</p>
+    <section class="controls" aria-label="Style Controls">
+      <div class="ctrl">
+        <label for="sel-surface">نوع رابط کاربری (Surface)</label>
+        <select id="sel-surface">
+          <option value="Admin Panel">پنل ادمین (Admin Panel)</option>
+          <option value="User Panel">پنل کاربری (User Panel)</option>
+          <option value="Landing Page">لندینگ‌پیج (Landing Page)</option>
+          <option value="Full Website">وب‌سایت کامل (Full Website)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label for="sel-ds">دیزاین سیستم (Design System)</label>
+        <select id="sel-ds">
+          <option value="Custom">Custom Minimal</option>
+          <option value="Material 3">Material 3</option>
+          <option value="Fluent">Fluent Design</option>
+          <option value="Apple HIG">Apple HIG</option>
+          <option value="Carbon/Ant">Carbon / Ant</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label for="sel-style">سبک بصری (Visual Style)</label>
+        <select id="sel-style">
+          <option value="minimal">۱. Minimalism</option>
+          <option value="glass">۲. Glassmorphism</option>
+          <option value="neumorphism">۳. Neumorphism</option>
+          <option value="brutal">۴. Neo-Brutalism</option>
+          <option value="clay">۵. Claymorphism</option>
+          <option value="swiss">۶. Swiss Style</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label for="sel-layout">چیدمان (Layout)</label>
+        <select id="sel-layout">
+          <option value="Bento Grid">Bento Grid</option>
+          <option value="Operational">Operational Grid</option>
+          <option value="Editorial">Editorial</option>
+          <option value="Spatial">Spatial</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label>رنگ اصلی (Accent)</label>
+        <div class="pill-row" id="accent-pills">
+          <button type="button" data-accent="indigo" class="active">نیلی</button>
+          <button type="button" data-accent="emerald">زمردی</button>
+          <button type="button" data-accent="rose">زرشکی</button>
+          <button type="button" data-accent="slate">ذغالی</button>
         </div>
-        <button class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium">شروع طراحی</button>
+      </div>
+    </section>
+
+    <div id="warn-banner" class="warn-banner" role="status" aria-live="polite"></div>
+
+    <section class="preview-canvas" aria-label="Live UI Preview">
+      <div class="kpi-grid">
+        <article class="p-card">
+          <span class="p-muted">فروش امروز (۱۴۰۵/۰۹/۲۷)</span>
+          <p class="kpi-val">۴۸,۷۵۰,۰۰۰ تومان</p>
+          <span class="badge">▲ ۱۲.۴٪ نسبت به دیروز</span>
+        </article>
+        <article class="p-card">
+          <span class="p-muted">سفارش‌های در حال پردازش</span>
+          <p class="kpi-val">۳۴ سفارش</p>
+          <p class="p-muted">میانگین زمان آماده‌سازی: ۱۸ دقیقه</p>
+        </article>
+        <article class="p-card">
+          <span class="p-muted">نرخ تبدیل موفق</span>
+          <p class="kpi-val">۹۶.۸٪</p>
+          <p class="p-muted">بدون خطای درگاه در ۲۴ ساعت اخیر</p>
+        </article>
       </div>
 
-      <!-- 2. Glassmorphism -->
-      <div class="rounded-2xl p-5 bg-gradient-to-br from-indigo-500 via-purple-500 to-sky-400">
-        <div class="h-full bg-white/20 backdrop-blur-md border border-white/30 rounded-xl p-4 text-white flex flex-col justify-between gap-4">
-          <div class="space-y-2">
-            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20">۲. Glassmorphism</span>
-            <h2 class="text-lg font-bold">شیشه‌ای و مدرن</h2>
-            <p class="text-sm text-white/90">عالی برای لندینگ‌پیج‌ها، کارت‌های KPI و اپلیکیشن‌های مدرن.</p>
+      <div class="main-grid">
+        <article class="p-card">
+          <h2 style="margin:0;font-size:1.05rem;">ثبت سفارش سریع</h2>
+          <p class="p-muted">فرم استاندارد با برچسب دائمی و ایزوله‌سازی فیلدهای LTR</p>
+          <div class="p-field">
+            <label for="demo-name">نام مشتری</label>
+            <input id="demo-name" class="p-input" type="text" value="سارا محمدی" />
           </div>
-          <button class="w-full py-2.5 rounded-xl bg-white text-indigo-700 text-sm font-bold">شروع طراحی</button>
-        </div>
-      </div>
-
-      <!-- 3. Neumorphism -->
-      <div class="bg-[#e8ecf1] rounded-2xl p-5 flex flex-col justify-between gap-4">
-        <div class="neu-card rounded-2xl p-4 space-y-3">
-          <span class="text-xs font-semibold text-slate-600">۳. Neumorphism</span>
-          <h2 class="text-lg font-bold text-slate-800">برجسته و نرم</h2>
-          <p class="text-sm text-slate-600">مناسب کنترلرهای هوشمند و ویجت‌های کم‌تراکم.</p>
-          <button class="w-full py-2 rounded-xl bg-[#e8ecf1] text-slate-800 text-sm font-semibold shadow-[4px_4px_8px_#c5cbd3,-4px_-4px_8px_#ffffff]">شروع طراحی</button>
-        </div>
-      </div>
-
-      <!-- 4. Neo-Brutalism -->
-      <div class="brutal-card rounded-xl p-5 flex flex-col justify-between gap-4">
-        <div class="space-y-2">
-          <span class="text-xs font-black px-2 py-0.5 bg-white border-2 border-black">۴. Neo-Brutalism</span>
-          <h2 class="text-lg font-black">جسورانه و متمایز</h2>
-          <p class="text-sm font-medium text-slate-900">مناسب استارتاپ‌های خلاق، لندینگ‌پیج و برندهای پرانرژی.</p>
-        </div>
-        <button class="w-full py-2.5 bg-emerald-400 border-2 border-black font-bold text-sm shadow-[3px_3px_0px_#000]">شروع طراحی</button>
-      </div>
-
-      <!-- 5. Claymorphism -->
-      <div class="clay-card p-5 flex flex-col justify-between gap-4">
-        <div class="space-y-2">
-          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-pink-100 text-pink-700">۵. Claymorphism</span>
-          <h2 class="text-lg font-bold text-slate-800">خمیری و صمیمی</h2>
-          <p class="text-sm text-slate-600">عالی برای اپ‌های آموزشی، گیمیفیکیشن و مصرف‌کننده.</p>
-        </div>
-        <button class="w-full py-2.5 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold shadow-md">شروع طراحی</button>
-      </div>
-
-      <!-- 6. Swiss Style -->
-      <div class="bg-white border-t-4 border-red-600 border-x border-b border-slate-200 p-5 flex flex-col justify-between gap-4">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-            <span class="text-xs font-bold text-red-600">۶. Swiss Style</span>
-            <span class="text-xs font-mono text-slate-500" dir="ltr">06</span>
+          <div class="p-field">
+            <label for="demo-email">ایمیل (اختیاری)</label>
+            <input id="demo-email" class="p-input" type="email" dir="ltr" value="sara@example.com" />
           </div>
-          <h2 class="text-lg font-extrabold text-slate-950">دقیق، ساختارمند و خوانا</h2>
-          <p class="text-sm text-slate-600">مناسب سامانه‌های مالی، نشریات دیجیتال و داشبوردهای داده‌محور.</p>
-        </div>
-        <button class="w-full py-2.5 bg-slate-950 hover:bg-slate-800 text-white text-sm font-bold">شروع طراحی</button>
+          <div class="p-actions">
+            <button type="button" class="p-btn-primary">ذخیره و ایجاد سفارش</button>
+            <button type="button" class="p-btn-secondary">انصراف</button>
+          </div>
+        </article>
+
+        <article class="p-card">
+          <h2 style="margin:0;font-size:1.05rem;">آخرین تراکنش‌ها</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>شناسه</th>
+                <th>مشتری</th>
+                <th>مبلغ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td dir="ltr">#ORD-4091</td>
+                <td>علی رضایی</td>
+                <td>۲,۴۵۰,۰۰۰ تومان</td>
+              </tr>
+              <tr>
+                <td dir="ltr">#ORD-4090</td>
+                <td>نگار کریمی</td>
+                <td>۸۹۰,۰۰۰ تومان</td>
+              </tr>
+              <tr>
+                <td dir="ltr">#ORD-4089</td>
+                <td>مهدی حسینی</td>
+                <td>۵,۱۲۰,۰۰۰ تومان</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
       </div>
-    </div>
-  </div>
+    </section>
+
+    <section class="contract-box" aria-label="Generated UI Contract">
+      <div class="contract-header">
+        <strong>خروجی آماده برای چت (<code>UI_CONTRACT</code>)</strong>
+        <button id="btn-copy" type="button" class="p-btn-primary">کپی UI_CONTRACT</button>
+      </div>
+      <pre id="contract-out"></pre>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">UI_CONTRACT کپی شد — در چت پیست کنید.</div>
+
+  <script>
+    const styleNames = {
+      minimal: 'Minimalism',
+      glass: 'Glassmorphism',
+      neumorphism: 'Neumorphism',
+      brutal: 'Neo-Brutalism',
+      clay: 'Claymorphism',
+      swiss: 'Swiss'
+    };
+
+    const root = document.documentElement;
+    const selSurface = document.getElementById('sel-surface');
+    const selDs = document.getElementById('sel-ds');
+    const selStyle = document.getElementById('sel-style');
+    const selLayout = document.getElementById('sel-layout');
+    const warnBanner = document.getElementById('warn-banner');
+    const contractOut = document.getElementById('contract-out');
+    const toast = document.getElementById('toast');
+
+    function update() {
+      const styleKey = selStyle.value;
+      const surface = selSurface.value;
+      const theme = root.dataset.theme === 'dark' ? 'Dark' : 'Light';
+      const direction = root.dir === 'rtl' ? 'RTL (Persian)' : 'LTR';
+      const accent = root.dataset.accent;
+      root.dataset.style = styleKey;
+
+      let guardrailNote = 'WCAG 2.2 AA contrast & CSS logical properties enforced';
+      if (surface === 'Admin Panel' && (styleKey === 'neumorphism' || styleKey === 'glass')) {
+        warnBanner.textContent = '⚠️ هشدار خوانایی: برای جداول و فرم‌های پرتراکم پنل ادمین، بهتر است فرم‌ها و جداول Minimal بمانند و سبک انتخابی فقط در کارت‌های KPI یا هدر استفاده شود.';
+        warnBanner.classList.add('show');
+        guardrailNote = 'Keep dense tables/forms Minimal & high-contrast; limit effect to KPI cards/headers';
+      } else {
+        warnBanner.classList.remove('show');
+      }
+
+      contractOut.textContent = [
+        'UI_CONTRACT:',
+        '  platform: "Web"',
+        `  surface: "${surface}"`,
+        `  direction: "${direction}"`,
+        `  design_system: "${selDs.value}"`,
+        `  visual_style: "${styleNames[styleKey]}"`,
+        `  layout_style: "${selLayout.value}"`,
+        `  theme_mode: "${theme}"`,
+        `  accent: "${accent}"`,
+        `  guardrail_notes: "${guardrailNote}"`
+      ].join('\n');
+    }
+
+    [selSurface, selDs, selStyle, selLayout].forEach(el => el.addEventListener('change', update));
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      update();
+    });
+
+    document.getElementById('btn-dir').addEventListener('click', () => {
+      root.dir = root.dir === 'rtl' ? 'ltr' : 'rtl';
+      root.lang = root.dir === 'rtl' ? 'fa' : 'en';
+      update();
+    });
+
+    document.querySelectorAll('#accent-pills button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#accent-pills button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        root.dataset.accent = btn.dataset.accent;
+        update();
+      });
+    });
+
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(contractOut.textContent);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = contractOut.textContent;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    });
+
+    update();
+  </script>
 </body>
 </html>

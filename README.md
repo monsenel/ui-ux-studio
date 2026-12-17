@@ -12,15 +12,15 @@ Interactive UI/UX design studio plugin and skill bundle with native **Persian / 
 Compatible with **Antigravity**, **OpenCode**, **Pi / Pi Desktop**, **Z-Code**, and **DeepSeek Harness (DSH)**.
 
 ## What's Included
-- **`ui-discovery`** (`skills/ui-discovery/SKILL.md`): Interactive 2-round discovery wizard that auto-detects the project platform (`Web` / `Mobile` / `Desktop`), recommends tailored Design Systems, Visual Styles, and Layouts, generates a live RTL HTML style preview (`preview-template.html`), validates style-vs-UX compatibility, and outputs a confirmed `UI_CONTRACT`.
-- **`ux-master-architect`** (`skills/ux-master-architect/SKILL.md`): End-to-end UX architecture, Steve Krug & Nielsen's 10 Heuristics, Click/Field Budget auditing, all 6 mandatory UI states, WCAG 2.2 AA accessibility, anti-AI-slop discipline, and first-class Persian RTL / BiDi / Jalali UX standards.
-- **`rules/AGENTS.md`**: Always-on frontend UX, accessibility, and RTL/BiDi guardrails.
+- **`ui-discovery`** (`skills/ui-discovery/SKILL.md`): Interactive 2-round discovery wizard with an **offline interactive HTML Style Playground** (`preview-template.html`, with live style/theme/RTL/accent toggles and 1-click `UI_CONTRACT` copy), persistent project contract memory (`.agents/ui-contract.yaml`), and WCAG-verified **Design Tokens** (`tokens-template.css`).
+- **`ux-master-architect`** (`skills/ux-master-architect/SKILL.md`): End-to-end UX architecture, Steve Krug & Nielsen's 10 Heuristics, Click/Field Budget auditing, a zero-dependency **static RTL & A11y auditor** (`scripts/audit-ui.py`), a natural **Persian UX microcopy bank** (`references/persian-microcopy.md`), all 6 mandatory UI states, WCAG 2.2 AA accessibility, and Persian RTL / BiDi / Jalali standards.
+- **`rules/AGENTS.md`**: Always-on frontend UX, accessibility, `.agents/ui-contract.yaml` auto-reuse, and RTL/BiDi guardrails.
 
 ## Quick Install (All Harnesses)
 
 ```bash
-git clone https://github.com/monsenel/antigravity-ui-ux-studio.git
-cd antigravity-ui-ux-studio
+git clone https://github.com/monsenel/ui-ux-studio.git
+cd ui-ux-studio
 
 # Auto-detect and install for all supported harnesses on your machine
 ./install.sh
@@ -72,17 +72,17 @@ In any supported agent chat:
 سازگار با **Antigravity**، **OpenCode**، **Pi / Pi Desktop**، **Z-Code** و **DeepSeek Harness (DSH)**.
 
 ## محتویات
-- **`ui-discovery`** (`skills/ui-discovery/SKILL.md`): ویزارد تعاملی ۲ مرحله‌ای برای تشخیص خودکار پلتفرم (`Web` / `Mobile` / `Desktop`)، انتخاب Design System، سبک بصری و چیدمان، تولید پیش‌نمایش زنده HTML/RTL و خروجی `UI_CONTRACT`.
-- **`ux-master-architect`** (`skills/ux-master-architect/SKILL.md`): معماری UX، قوانین Krug و Nielsen، بودجه کلیک و فیلد، هر ۶ وضعیت اجباری UI، دسترسی‌پذیری WCAG 2.2 AA و استانداردهای فارسی/RTL/جلالی.
-- **`rules/AGENTS.md`**: قوانین همیشه-فعال (Guardrails) برای تمام تسک‌های فرانت‌اند.
+- **`ui-discovery`** (`skills/ui-discovery/SKILL.md`): ویزارد تعاملی ۲ مرحله‌ای همراه با **Playground تعاملی و آفلاین HTML** (`preview-template.html` با سوییچ زندهٔ سبک، تم، رنگ، RTL/LTR و کپی تک‌کلیکی `UI_CONTRACT`)، ذخیرهٔ حافظهٔ قرارداد پروژه (`.agents/ui-contract.yaml`) و قالب **Design Tokens** (`tokens-template.css`).
+- **`ux-master-architect`** (`skills/ux-master-architect/SKILL.md`): معماری UX، قوانین Krug و Nielsen، اسکریپت **ممیزی خودکار RTL و A11y** (`scripts/audit-ui.py`)، بانک **ریزمتن‌های طبیعی فارسی** (`references/persian-microcopy.md`)، هر ۶ وضعیت اجباری UI، دسترسی‌پذیری WCAG 2.2 AA و استانداردهای فارسی/RTL/جلالی.
+- **`rules/AGENTS.md`**: قوانین همیشه-فعال (Guardrails) با خواندن خودکار `.agents/ui-contract.yaml` برای تمام تسک‌های فرانت‌اند.
 
 ## نصب سریع (همهٔ هارنس‌ها)
 
 <div dir="ltr" align="left">
 
 ```bash
-git clone https://github.com/monsenel/antigravity-ui-ux-studio.git
-cd antigravity-ui-ux-studio
+git clone https://github.com/monsenel/ui-ux-studio.git
+cd ui-ux-studio
 
 # تشخیص خودکار و نصب روی همهٔ هارنس‌های نصب‌شده روی سیستم شما
 ./install.sh
