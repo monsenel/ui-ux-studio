@@ -1,14 +1,85 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="UI/UX Studio Logo" width="84" height="84" />
+</p>
+
 # UI/UX Studio — Multi-Harness Agent Plugin & Skills
 
-پلاگین و مجموعه اسکیل جامع طراحی UI/UX تعاملی با پشتیبانی بومی از فارسی، RTL و تقویم جلالی.  
-سازگار با **Antigravity**، **OpenCode**، **Pi Desktop**، **Z-Code** و **DeepSeek Harness (DSH)**.
+<p align="center">
+  <strong>English</strong> · <a href="#فارسی-persian">فارسی (Persian)</a>
+</p>
+
+Interactive UI/UX design studio plugin and skill bundle with native **Persian / RTL / Jalali** support, **WCAG 2.2 AA** accessibility enforcement, and frictionless UX architecture.  
+Compatible with **Antigravity**, **OpenCode**, **Pi / Pi Desktop**, **Z-Code**, and **DeepSeek Harness (DSH)**.
+
+## What's Included
+- **`ui-discovery`** (`skills/ui-discovery/SKILL.md`): Interactive 2-round discovery wizard that auto-detects the project platform (`Web` / `Mobile` / `Desktop`), recommends tailored Design Systems, Visual Styles, and Layouts, generates a live RTL HTML style preview (`preview-template.html`), validates style-vs-UX compatibility, and outputs a confirmed `UI_CONTRACT`.
+- **`ux-master-architect`** (`skills/ux-master-architect/SKILL.md`): End-to-end UX architecture, Steve Krug & Nielsen's 10 Heuristics, Click/Field Budget auditing, all 6 mandatory UI states, WCAG 2.2 AA accessibility, anti-AI-slop discipline, and first-class Persian RTL / BiDi / Jalali UX standards.
+- **`rules/AGENTS.md`**: Always-on frontend UX, accessibility, and RTL/BiDi guardrails.
+
+## Quick Install (All Harnesses)
+
+```bash
+git clone https://github.com/monsenel/antigravity-ui-ux-studio.git
+cd antigravity-ui-ux-studio
+
+# Auto-detect and install for all supported harnesses on your machine
+./install.sh
+
+# Or install for all 5 harnesses
+./install.sh --all
+
+# Or pick specific harnesses
+./install.sh --antigravity --opencode --pi --zcode --dsh
+```
+
+### Installer Options
+- `--link`: Symlink skills instead of copying (keeps a live link to this repo).
+- `--no-rules`: Install skills only without adding the guardrails block to `AGENTS.md`.
+- `--uninstall`: Cleanly remove installed skills and the marked guardrails block from selected harnesses.
+
+## Install Paths by Harness
+
+| Harness | Skills Path | Global Rules (`AGENTS.md`) |
+| :--- | :--- | :--- |
+| **Antigravity** | `~/.gemini/config/plugins/ui-ux-studio/` | Bundled (`rules/AGENTS.md`) |
+| **OpenCode** | `~/.config/opencode/skills/` | `~/.config/opencode/AGENTS.md` |
+| **Pi / Pi Desktop** | `~/.pi/agent/skills/` | `~/.pi/agent/AGENTS.md` |
+| **Z-Code** | `~/.zcode/skills/` | `~/.zcode/AGENTS.md` |
+| **DeepSeek Harness** | `~/.dsh/skills/` | `~/.dsh/AGENTS.md` |
+
+## Antigravity Validation
+
+```bash
+agy plugin validate --strict .
+```
+
+## Usage
+In any supported agent chat:
+- Ask to run **`ui-discovery`** to start the interactive UI style wizard (with optional live HTML preview).
+- Or directly request a new page, dashboard, form, or UX audit—`ui-discovery` and `ux-master-architect` will engage automatically.
+
+---
+
+<div id="فارسی-persian" dir="rtl" align="right">
+
+# استودیو UI/UX — پلاگین و اسکیل چندهارنسه
+
+<p align="center">
+  <a href="#uiux-studio--multi-harness-agent-plugin--skills">English</a> · <strong>فارسی (Persian)</strong>
+</p>
+
+پلاگین و مجموعه اسکیل جامع طراحی UI/UX تعاملی با پشتیبانی بومی از **فارسی، RTL و تقویم جلالی**، استاندارد **WCAG 2.2 AA** و معماری UX کم‌اصطکاک.  
+سازگار با **Antigravity**، **OpenCode**، **Pi / Pi Desktop**، **Z-Code** و **DeepSeek Harness (DSH)**.
 
 ## محتویات
-- **`ui-discovery`** (`skills/ui-discovery/SKILL.md`): ویزارد تعاملی تشخیص خودکار پلتفرم، انتخاب Design System، سبک بصری، چیدمان و تولید پیش‌نمایش زنده HTML/RTL
-- **`ux-master-architect`** (`skills/ux-master-architect/SKILL.md`): معماری UX، قوانین Krug و Nielsen، حذف اصطکاک، حالت‌های ۶گانه، WCAG 2.2 AA و استانداردهای فارسی/RTL/جلالی
-- **`rules/AGENTS.md`**: قوانین همیشه-فعال (Guardrails) برای تمام تسک‌های فرانت‌اند
+- **`ui-discovery`** (`skills/ui-discovery/SKILL.md`): ویزارد تعاملی ۲ مرحله‌ای برای تشخیص خودکار پلتفرم (`Web` / `Mobile` / `Desktop`)، انتخاب Design System، سبک بصری و چیدمان، تولید پیش‌نمایش زنده HTML/RTL و خروجی `UI_CONTRACT`.
+- **`ux-master-architect`** (`skills/ux-master-architect/SKILL.md`): معماری UX، قوانین Krug و Nielsen، بودجه کلیک و فیلد، هر ۶ وضعیت اجباری UI، دسترسی‌پذیری WCAG 2.2 AA و استانداردهای فارسی/RTL/جلالی.
+- **`rules/AGENTS.md`**: قوانین همیشه-فعال (Guardrails) برای تمام تسک‌های فرانت‌اند.
 
 ## نصب سریع (همهٔ هارنس‌ها)
+
+<div dir="ltr" align="left">
+
 ```bash
 git clone https://github.com/monsenel/antigravity-ui-ux-studio.git
 cd antigravity-ui-ux-studio
@@ -16,19 +87,22 @@ cd antigravity-ui-ux-studio
 # تشخیص خودکار و نصب روی همهٔ هارنس‌های نصب‌شده روی سیستم شما
 ./install.sh
 
-# یا نصب روی همهٔ هارنس‌ها
+# یا نصب روی همهٔ ۵ هارنس
 ./install.sh --all
 
 # یا انتخاب هارنس مشخص
 ./install.sh --antigravity --opencode --pi --zcode --dsh
 ```
 
-### گزینه‌های مفید `install.sh`
-- `--link`: نصب با symlink (تغییرات ریپو مستقیم اعمال می‌شود)
-- `--no-rules`: نصب فقط اسکیل‌ها بدون اضافه کردن بخش Guardrails به `AGENTS.md`
-- `--uninstall`: حذف کامل اسکیل‌ها و بخش Guardrails از هارنس‌های انتخاب‌شده
+</div>
+
+### گزینه‌های نصاب (`install.sh`)
+- `--link`: نصب با symlink به‌جای کپی (تغییرات ریپو مستقیم اعمال می‌شود).
+- `--no-rules`: نصب فقط اسکیل‌ها بدون اضافه کردن بخش Guardrails به `AGENTS.md`.
+- `--uninstall`: حذف کامل اسکیل‌ها و بلوک Guardrails از هارنس‌های انتخاب‌شده.
 
 ## مسیر نصب در هر هارنس
+
 | هارنس | مسیر اسکیل‌ها | مسیر قوانین (`AGENTS.md`) |
 | :--- | :--- | :--- |
 | **Antigravity** | `~/.gemini/config/plugins/ui-ux-studio/` | داخل پلاگین (`rules/AGENTS.md`) |
@@ -38,11 +112,18 @@ cd antigravity-ui-ux-studio
 | **DeepSeek Harness** | `~/.dsh/skills/` | `~/.dsh/AGENTS.md` |
 
 ## اعتبارسنجی پلاگین Antigravity
+
+<div dir="ltr" align="left">
+
 ```bash
 agy plugin validate --strict .
 ```
 
+</div>
+
 ## نحوه استفاده
-در چت هر یک از هارنس‌ها کافی است بنویسید:
-- درخواست اجرای `ui-discovery` برای شروع ویزارد تعاملی طراحی
-- یا مستقیم درخواست طراحی صفحه/داشبورد جدید یا ممیزی UX بدهید تا `ui-discovery` و `ux-master-architect` فعال شوند.
+در چت هر یک از هارنس‌ها کافی است:
+- درخواست اجرای **`ui-discovery`** بدهید تا ویزارد تعاملی طراحی (و در صورت نیاز پیش‌نمایش زنده HTML) اجرا شود.
+- یا مستقیم درخواست طراحی صفحه/داشبورد جدید یا ممیزی UX بدهید تا `ui-discovery` و `ux-master-architect` به‌صورت خودکار فعال شوند.
+
+</div>
