@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیش‌نمایش زنده سبک‌های UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <style>
+    body { font-family: 'Vazirmatn', sans-serif; }
+    .neu-card { background: #e8ecf1; box-shadow: 8px 8px 16px #c5cbd3, -8px -8px 16px #ffffff; }
+    .clay-card { background: #fff5f7; border-radius: 28px; box-shadow: 12px 12px 24px rgba(244,114,182,0.18), inset -6px -6px 12px rgba(244,114,182,0.15), inset 6px 6px 12px #ffffff; }
+    .brutal-card { background: #fef08a; border: 3px solid #111827; box-shadow: 6px 6px 0px #111827; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 p-6 md:p-10">
+  <div class="max-w-6xl mx-auto space-y-8">
+    <header class="space-y-2">
+      <h1 class="text-2xl font-bold">مقایسه زنده سبک‌های طراحی UI</h1>
+      <p class="text-slate-600 text-sm">سبک مورد نظرت را انتخاب کن و شماره‌اش را در چت بنویس:</p>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- 1. Minimal + Bento -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">۱. Minimalism + Bento</span>
+          <h2 class="text-lg font-bold">تمیز، سریع و سازمانی</h2>
+          <p class="text-sm text-slate-500">بهترین انتخاب برای پنل ادمین، داشبورد و کار طولانی‌مدت.</p>
+        </div>
+        <button class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-sm font-medium">شروع طراحی</button>
+      </div>
+
+      <!-- 2. Glassmorphism -->
+      <div class="rounded-2xl p-5 bg-gradient-to-br from-indigo-500 via-purple-500 to-sky-400">
+        <div class="h-full bg-white/20 backdrop-blur-md border border-white/30 rounded-xl p-4 text-white flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-white/20">۲. Glassmorphism</span>
+            <h2 class="text-lg font-bold">شیشه‌ای و مدرن</h2>
+            <p class="text-sm text-white/90">عالی برای لندینگ‌پیج‌ها، کارت‌های KPI و اپلیکیشن‌های مدرن.</p>
+          </div>
+          <button class="w-full py-2.5 rounded-xl bg-white text-indigo-700 text-sm font-bold">شروع طراحی</button>
+        </div>
+      </div>
+
+      <!-- 3. Neumorphism -->
+      <div class="bg-[#e8ecf1] rounded-2xl p-5 flex flex-col justify-between gap-4">
+        <div class="neu-card rounded-2xl p-4 space-y-3">
+          <span class="text-xs font-semibold text-slate-600">۳. Neumorphism</span>
+          <h2 class="text-lg font-bold text-slate-800">برجسته و نرم</h2>
+          <p class="text-sm text-slate-600">مناسب کنترلرهای هوشمند و ویجت‌های کم‌تراکم.</p>
+          <button class="w-full py-2 rounded-xl bg-[#e8ecf1] text-slate-800 text-sm font-semibold shadow-[4px_4px_8px_#c5cbd3,-4px_-4px_8px_#ffffff]">شروع طراحی</button>
+        </div>
+      </div>
+
+      <!-- 4. Neo-Brutalism -->
+      <div class="brutal-card rounded-xl p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-xs font-black px-2 py-0.5 bg-white border-2 border-black">۴. Neo-Brutalism</span>
+          <h2 class="text-lg font-black">جسورانه و متمایز</h2>
+          <p class="text-sm font-medium text-slate-900">مناسب استارتاپ‌های خلاق، لندینگ‌پیج و برندهای پرانرژی.</p>
+        </div>
+        <button class="w-full py-2.5 bg-emerald-400 border-2 border-black font-bold text-sm shadow-[3px_3px_0px_#000]">شروع طراحی</button>
+      </div>
+
+      <!-- 5. Claymorphism -->
+      <div class="clay-card p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-pink-100 text-pink-700">۵. Claymorphism</span>
+          <h2 class="text-lg font-bold text-slate-800">خمیری و صمیمی</h2>
+          <p class="text-sm text-slate-600">عالی برای اپ‌های آموزشی، گیمیفیکیشن و مصرف‌کننده.</p>
+        </div>
+        <button class="w-full py-2.5 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold shadow-md">شروع طراحی</button>
+      </div>
+
+      <!-- 6. Swiss Style -->
+      <div class="bg-white border-t-4 border-red-600 border-x border-b border-slate-200 p-5 flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <span class="text-xs font-bold text-red-600">۶. Swiss Style</span>
+            <span class="text-xs font-mono text-slate-500" dir="ltr">06</span>
+          </div>
+          <h2 class="text-lg font-extrabold text-slate-950">دقیق، ساختارمند و خوانا</h2>
+          <p class="text-sm text-slate-600">مناسب سامانه‌های مالی، نشریات دیجیتال و داشبوردهای داده‌محور.</p>
+        </div>
+        <button class="w-full py-2.5 bg-slate-950 hover:bg-slate-800 text-white text-sm font-bold">شروع طراحی</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

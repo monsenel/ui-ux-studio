@@ -1,0 +1,15 @@
+{
+  "name": "ui-ux-studio",
+  "displayName": "UI/UX Studio",
+  "version": "1.0.0",
+  "description": "Interactive UI/UX design studio plugin for Antigravity: auto-detects platform, guides UI style selection with live RTL HTML previews, enforces UX/WCAG/Persian-RTL guardrails, and produces production-ready interfaces.",
+  "author": "UI/UX Studio",
+  "homepage": "https://github.com/monsenel/antigravity-ui-ux-studio",
+  "repository": "https://github.com/monsenel/antigravity-ui-ux-studio",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Design a new Persian RTL admin dashboard for managing orders",
+    "Run a UI style discovery wizard and show a live HTML preview",
+    "Audit my current frontend screen for UX friction, WCAG AA, and RTL issues"
+  ]
+}
