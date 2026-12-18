@@ -225,13 +225,15 @@ When designing or auditing Persian (`fa-IR`) or RTL interfaces, treat RTL as a *
 
 ---
 
-## 9. Anti-AI-Slop & Visual Discipline Guardrails
+## 9. Anti-AI-Slop & Visual Craft Guardrails (Strict Bans)
 
-Actively reject generic, low-craft AI UI habits:
-- **No decorative bloat:** Ban gratuitous neon purple/pink gradients, unreadable low-contrast glassmorphism, oversized marketing hero sections inside operational dashboards, and fake placeholder KPIs.
-- **No badge soup:** Limit status badges to 1–2 meaningful indicators per row/card with calm, semantic tones (soft tinted background + crisp dark/high-contrast text).
-- **Intentional spacing scale:** Stick strictly to an 8px (or 4px) spacing rhythm; ensure related items sit closer together than unrelated groups (Law of Proximity).
-- **Real content stress-testing:** Design with realistic Persian/English titles, multi-line descriptions, zero-value accounts, and high-count edge cases.
+Reject the generic "LLM SaaS template" look—every item below is a **hard P1 visual defect** (see `references/anti-ai-slop.md` for replacement patterns):
+1. **Ban "Dark + Neon Glow" Clones:** Never default to `#05070a`/`#090d16` canvases with glowing neon emerald/cyan/purple accents or ambient card blurs. Default to **Daylight / Warm Paper** (`#faf9f6`/`#ffffff` + `#0f172a` ink + 1 restrained accent); if Dark is requested, use matte flat surfaces and zero glow.
+2. **Ban Eyebrow Pill Spam:** Never put a centered rounded pill badge (`● ...`) above every section heading. Use scale contrast, section indices (`۰۱`), or `1px` hairlines.
+3. **Ban Cookie-Cutter Section Stacking:** Never repeat *Split Hero w/ fake node-graph → Logo strip → 2×2 Bento → 3-col dark cards → 4-col icon-box cards → 3-col glowing-center pricing → Centered CTA box*. Vary section rhythms (asymmetric statement, hairline-divided specs, real interactive specimen, comparison table).
+4. **Ban "Card-itis" & Icon-Box Soup:** Do not wrap every item in identical `rounded-2xl border p-6` boxes or start 4-column cards with a glowing `36×36` tinted icon square. Use whitespace, typography, and `1px` hairlines.
+5. **Ban Fake Mockups & Badge Soup:** Never invent fake mini-charts/node diagrams or stamp `"Production"`/`"AI-Powered"` pills on every card (≤1–2 semantic badges per view).
+6. **Intentional Spacing & Stress-Testing:** Stick to an 8px/4px rhythm, size/weight hierarchy over nested borders, and realistic Persian/English titles and edge cases.
 
 ---
 
@@ -272,4 +274,4 @@ Before declaring any UI/UX task complete, silently verify all 12 gates:
 9. [ ] Are **only CSS logical properties** used, with proper RTL directional icon mirroring?
 10. [ ] Are emails, URLs, phones, OTPs, IBANs, and code tokens isolated with `dir="ltr"` + automatic Persian/Arabic/Latin digit normalization?
 11. [ ] Is Persian typography free of `italic` and `letter-spacing`, with generous line-height, ZWNJ, and native Jalali dates?
-12. [ ] Is the UI completely free of generic AI slop, badge clutter, and redundant nested borders?
+12. [ ] Is the UI completely free of generic AI slop (no dark-neon glow clone, no eyebrow-pill spam, no cookie-cutter bento/icon-box card grids, no fake mockups, and no redundant nested borders)?

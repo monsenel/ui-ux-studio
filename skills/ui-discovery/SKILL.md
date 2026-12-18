@@ -46,12 +46,13 @@ State what you detected and ask for confirmation + surface type:
 > 3. **پنل کاربری (User Panel / Client Portal)** — فضای کاری مشتری و سرویس‌دهی
 > 4. **پنل ادمین / داشبورد سازمانی (Admin Panel / SaaS Dashboard)** — مدیریت داده، جداول و گزارش‌ها
 
-### Round 2 — Visual Direction (3 Smart Presets + Custom + Live Preview)
-Read `references/style-presets.md` and propose **3 curated presets** tailored to the chosen surface, PLUS two options:
-- **گزینه ۴ (سفارشی‌سازی دقیق):** انتخاب جداگانه در ۳ لایه:
-  1. **دیزاین سیستم (Design System):** Material 3 / Fluent / Apple HIG / Carbon-Ant / Custom Minimal
-  2. **سبک بصری (Visual & Aesthetic Style):** Minimalism / Glassmorphism / Neumorphism / Claymorphism / Neo-Brutalism / Swiss
-  3. **سبک چیدمان (Layout & Spatial Style):** Bento Grid / Standard Operational Grid / Editorial / Spatial UI
+### Round 2 — Art Direction & Visual Craft (3 Non-Cliché Presets + Custom + Live Playground)
+Read `references/style-presets.md` and propose **3 distinct, human-crafted art directions** tailored to the chosen surface (**defaulting to Daylight/Light unless Dark is needed**; NEVER pitch generic dark-mode + neon-glow + bento cards as the default):
+- **گزینه ۴ (سفارشی‌سازی دقیق):** انتخاب جداگانه در ۴ لایه:
+  1. **تم و حال‌وهوا (Surface Mood):** Daylight Paper (روشن و گرم — پیش‌فرض) / Crisp Light / Editorial Ink (تیره بدون درخشش نئونی)
+  2. **دیزاین سیستم (Design System):** Material 3 / Fluent / Apple HIG / Carbon-Ant / Custom Minimal
+  3. **سبک بصری (Visual & Aesthetic Style):** Editorial Daylight / Swiss Precision / Minimalism / Soft Tactile / Neo-Brutalism / Subtle Glass
+  4. **سبک چیدمان (Layout & Spatial Style):** Editorial Asymmetric / Operational Workspace / Structured Index Grid / Bento KPIs (فقط برای KPI نه کل صفحه)
 - **گزینه ۵ (مشاهده Playground تعاملی زنده):** اگر کاربر این گزینه را انتخاب کرد یا گفت «نمونه نشان بده»، فایل `references/preview-template.html` را بخوان و یک فایل `ui-style-preview.html` در روت پروژه (یا مسیر موقت) با محتوای واقعی فارسی/RTL متناسب با موضوع کاربر بساز (کاملاً آفلاین و بدون نیاز به CDN؛ کاربر می‌تواند سبک، تم، رنگ و جهت را زنده عوض کند و با دکمه **«کپی UI_CONTRACT»** خروجی را مستقیم در چت پیست کند).
 
 ---
@@ -59,6 +60,7 @@ Read `references/style-presets.md` and propose **3 curated presets** tailored to
 ## Step 3: Compatibility Guardrail (UX vs. Aesthetics Check)
 
 Before confirming, check for dangerous clashes:
+- **Landing Page + "Dark Neon Glow + Bento Grid":** Warn against the generic AI SaaS template look (dark background + glowing pills + identical rounded cards). Recommend an **Editorial Asymmetric** or **Swiss Daylight** layout with varied section rhythms and hairline dividers.
 - **Admin Panel / High-Density Tables + Neumorphism or Heavy Glassmorphism:** Warn politely that low contrast and heavy blur hurt readability and WCAG 2.2 AA compliance. Recommend keeping tables/forms **Minimal & High-Contrast** and limiting Glass/Neumorphism to KPI summary cards or headers.
 - **Enterprise B2B + Neo-Brutalism / Claymorphism:** Confirm intentionality (great for creative/Gen-Z startups, risky for conservative FinTech/enterprise portals).
 - **Mobile App + Dense Multi-Column Bento:** Recommend responsive single/two-column Bento cards with ≥44×44px touch targets.
@@ -79,9 +81,9 @@ UI_CONTRACT:
   surface: "<Landing Page | Full Website | User Panel | Admin Panel>"
   direction: "<RTL (Persian) | LTR>"
   design_system: "<Material 3 | Fluent | Apple HIG | Carbon/Ant | Custom>"
-  visual_style: "<Minimalism | Glassmorphism | Neumorphism | Claymorphism | Neo-Brutalism | Swiss>"
-  layout_style: "<Bento Grid | Operational | Editorial | Spatial>"
-  theme_mode: "<Light | Dark | System>"
+  visual_style: "<Editorial Daylight | Swiss | Minimalism | Soft Tactile | Neo-Brutalism | Subtle Glass>"
+  layout_style: "<Editorial Asymmetric | Operational | Structured Index | Bento KPIs>"
+  theme_mode: "<Light | Warm Paper | Dark>"
   accent: "<indigo | emerald | rose | slate | custom>"
-  guardrail_notes: "<Any contrast/density adjustments agreed upon>"
+  guardrail_notes: "<Avoid AI-slop card grids/eyebrow pills; contrast/density adjustments>"
 ```

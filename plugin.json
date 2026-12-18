@@ -1,7 +1,7 @@
 {
   "name": "ui-ux-studio",
   "displayName": "UI/UX Studio",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Interactive UI/UX design studio plugin for Antigravity: auto-detects platform, guides UI style selection with an offline interactive RTL HTML playground, persists project UI_CONTRACT & design tokens, runs static RTL/A11y audits, and enforces UX/WCAG/Persian-RTL guardrails.",
   "author": "UI/UX Studio",
   "homepage": "https://github.com/monsenel/ui-ux-studio",
