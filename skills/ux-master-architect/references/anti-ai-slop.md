@@ -1,13 +1,30 @@
-# Anti-AI-Slop Art Direction & Replacement Patterns
+# Anti-AI-Slop Art Direction & Two-Pass Self-Critique
 
-When designing landing pages, marketing sites, or product UIs, actively avoid the stereotypical LLM SaaS template and replace each cliché with high-craft human design:
+Generic AI interfaces evolve in waves. Reject **both** waves of clichéd defaults and ground every visual decision in the brief's real subject matter, audience, and content.
+
+## 1. Two Generations of AI-Slop Clichés
 
 | AI-Slop Cliché | High-Craft Replacement |
 |---|---|
-| Dark `#090d16` background + glowing neon emerald/cyan/violet accents everywhere | **Daylight / Warm Paper** (`#faf9f6` / `#ffffff`) with deep ink (`#0f172a`) and 1 restrained accent. If Dark is requested, use matte surfaces + `1px` crisp borders with zero glow. |
-| Centered pill eyebrow badge (`● ...`) above every section heading | Typographic scale contrast, quiet section index (`۰۱`), or a `1px` hairline rule. |
-| Split Hero with fake glowing node-graph/dashboard mockup card | Confident asymmetric typography + **real interactive specimen** (live form/sandbox/code/calculator) or authentic product view. |
-| Repeating 2×2 Bento / 3-col / 4-col identical rounded dark cards | Alternate section structure: editorial 2-col prose, hairline-separated specification rows, comparison table, and uncluttered feature list. |
-| 4-column feature cards with a glowing `36×36` tinted square icon at the top of each box | Text-first grid separated by `1px` borders or generous whitespace (`gap-8`), reserving icons only where they aid scanning. |
-| Pricing 3-card row with the center card wrapped in a glowing accent border + "Recommended" pill | Clean comparison matrix or calm 2–3 column layout using subtle top border or background tint contrast without glow. |
-| Badge soup (`Production`, `Enterprise`, `AI-Powered`, `v2.0`) inside cards | Max 1–2 meaningful status indicators per screen/row. |
+| **Gen-1 Dark Neon:** `#090d16` dark canvas + neon emerald/cyan/violet glow + glowing center pricing card | Match the subject: crisp daylight/light surfaces or **matte flat dark** (`#111315`/`#181b1f`) with `1px` borders and zero glow. |
+| **Gen-2 Fake Editorial:** Warm cream `#faf9f6` + serif display + terracotta accent + `1px` hairlines everywhere + artificial `01 / 02 / 03` numbering on non-sequential items | Use warm paper or hairlines only when the subject/user calls for it; use `01 / 02 / 03` **strictly for genuine sequences** (steps, timelines). |
+| **Template Chrome:** Centered pill eyebrow (`● ...`) or tracked ALL-CAPS eyebrow above every heading; meta strings with `A · B · C`; `→` appended to every link/button | Rely on clear typographic scale, spacing, and plain navigation labels. Let each element encode real information. |
+| **Typographic Tells:** Highlighting one word in a headline with italic or accent color; monospace font for tiny decorative labels | Give the headline a unified, confident typographic voice; reserve monospace for real code, IDs, or tabular tokens. |
+| **Card-itis & Fake Mockups:** Identical `rounded-2xl border p-6` grids, `36×36` tinted icon boxes on 4-col cards, fake mini-charts/node graphs, badge soup (`AI-Powered`, `Enterprise`) | Vary section rhythms, show **real interactive specimens** (live form/calculator/sandbox) or authentic product views, and cap at 1–2 meaningful status badges per view. |
+| **Scattered Entrance Motion:** Generic fade-and-slide-up on every scroll section and hover-lift on every card | Spend motion on **one** purposeful orchestrated moment or crisp user-triggered feedback (see `ui-motion-craft`). |
+
+> **User Brief Always Wins:** If the user explicitly asks for dark mode, warm paper, or any specific style, honor their exact request while executing it with craft.
+
+---
+
+## 2. Mandatory Two-Pass Self-Critique (Before & After Coding)
+
+1. **Pass 1 — Compact Design Plan (before writing code):**
+   - **Palette:** 4–6 named hex values grounded in the subject.
+   - **Typography:** 1–2 deliberate families, clear scale, line length ≤80ch.
+   - **Layout:** 1-sentence structure + quick ASCII wireframe + alignment choice.
+   - **Boldness Anchor:** Name the **ONE** memorable visual or interactive focal point; keep everything around it quiet and disciplined.
+2. **Self-Critique Gate:** Ask: *"If I received a different brief tomorrow, would I produce this exact same layout and palette?"* If yes, revise the generic part and note what changed before writing code.
+3. **Pass 2 — Restraint & Visual Check (after building):**
+   - Apply Chanel's rule: look at the finished screen and **remove one unnecessary decoration, border, or badge**.
+   - If browser/screenshot tooling is available, capture and visually inspect the rendered UI before declaring it done.

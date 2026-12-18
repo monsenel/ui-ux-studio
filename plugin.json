@@ -1,15 +1,15 @@
 {
   "name": "ui-ux-studio",
   "displayName": "UI/UX Studio",
-  "version": "1.2.1",
-  "description": "Interactive UI/UX design studio plugin for Antigravity: auto-detects platform, guides UI style selection with an offline interactive RTL HTML playground, persists project UI_CONTRACT & design tokens, runs static RTL/A11y audits, and enforces UX/WCAG/Persian-RTL guardrails.",
+  "version": "2.0.0",
+  "description": "Modular UI/UX design studio plugin: subject-grounded interactive style discovery with offline RTL HTML playground, UX architecture with Persian/RTL/Jalali & WCAG 2.2 AA standards, UI motion craft, and evidence-backed static/proof-gate auditing.",
   "author": "UI/UX Studio",
   "homepage": "https://github.com/monsenel/ui-ux-studio",
   "repository": "https://github.com/monsenel/ui-ux-studio",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Design a new Persian RTL admin dashboard for managing orders",
-    "Run a UI style discovery wizard and open the interactive HTML playground",
-    "Audit my current frontend screen for UX friction, WCAG AA, and RTL issues"
+    "Run ui-discovery to explore visual directions and open the interactive HTML playground",
+    "Audit my frontend screen with ui-audit for UX, WCAG AA, RTL, and motion issues"
   ]
 }

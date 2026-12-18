@@ -1,6 +1,6 @@
 /*
- * UI/UX Studio — Production Design Tokens (WCAG 2.2 AA + Persian RTL Ready)
- * Customize --color-accent-* to match the confirmed UI_CONTRACT accent.
+ * UI/UX Studio v2.0 — Production Design Tokens (WCAG 2.2 AA + Persian RTL + Motion Ready)
+ * Customize --color-accent-* and motion tokens to match the confirmed UI_CONTRACT.
  */
 
 :root {
@@ -37,6 +37,14 @@
   --radius-lg: 1rem;     /* 16px */
   --radius-full: 9999px;
 
+  /* Motion Tokens (Emil Kowalski / UI Motion Craft baseline) */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 140ms;      /* micro-feedback, hover/press */
+  --duration-normal: 200ms;    /* popovers, dropdowns, toasts */
+  --duration-slow: 280ms;      /* drawers, modals */
+
   /* Touch & Focus Targets */
   --target-min: 2.75rem; /* 44px WCAG/mobile comfortable touch target */
   --focus-ring: 0 0 0 3px rgba(67, 56, 202, 0.35);
@@ -68,15 +76,26 @@
   --color-info-text: #1d4ed8;
 }
 
-[data-theme="dark"] {
-  --color-bg: #0b1120;
-  --color-surface: #111827;
-  --color-surface-subtle: #1e293b;
-  --color-border: #334155;
-  --color-border-subtle: #1e293b;
+[data-theme="warm-paper"] {
+  --color-bg: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f3f1eb;
+  --color-border: #d6d3cd;
+  --color-border-subtle: #e7e4de;
+  --color-text: #18181b;
+  --color-text-muted: #52525b;
+}
 
-  --color-text: #f8fafc;
-  --color-text-muted: #94a3b8;
+[data-theme="dark"] {
+  /* Matte Dark Engineering (zero neon glow) */
+  --color-bg: #111315;
+  --color-surface: #181b1f;
+  --color-surface-subtle: #22262c;
+  --color-border: #323842;
+  --color-border-subtle: #252a31;
+
+  --color-text: #f4f4f5;
+  --color-text-muted: #a1a1aa;
 
   --color-accent: #6366f1;
   --color-accent-hover: #818cf8;

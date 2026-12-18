@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SKILLS=("ui-discovery" "ux-master-architect")
+SKILLS=("ui-discovery" "ux-master-architect" "ui-motion-craft" "ui-audit")
 RULES_FILE="${SCRIPT_DIR}/rules/AGENTS.md"
 START_MARKER="<!-- ui-ux-studio:start -->"
 END_MARKER="<!-- ui-ux-studio:end -->"
@@ -28,7 +28,7 @@ Targets (if none specified, auto-detects installed harnesses):
   --dsh            DeepSeek Harness (~/.dsh)
 
 Options:
-  --link           Symlink skills instead of copying (keeps live link to this repo)
+  --link           Symlink plugin/skills instead of copying (keeps live link to this repo)
   --no-rules       Install skills only; do not add guardrails block to AGENTS.md
   --uninstall      Remove installed skills and guardrails block from selected targets
   -h, --help       Show this help
@@ -79,9 +79,17 @@ for t in "${TARGETS[@]}"; do
 done
 TARGETS=("${DEDUPED[@]}")
 
+require_python3() {
+  if ! command -v python3 >/dev/null 2>&1; then
+    echo "Error: python3 is required to update AGENTS.md (or re-run with --no-rules)." >&2
+    exit 1
+  fi
+}
+
 upsert_agents_block() {
   local target_file="$1"
   [[ $SKIP_RULES -eq 1 ]] && return 0
+  require_python3
   mkdir -p "$(dirname "$target_file")"
   touch "$target_file"
 
@@ -109,6 +117,7 @@ PY
 remove_agents_block() {
   local target_file="$1"
   [[ ! -f "$target_file" ]] && return 0
+  require_python3
 
   python3 - "$target_file" "$START_MARKER" "$END_MARKER" <<'PY'
 import sys, pathlib
@@ -147,30 +156,32 @@ uninstall_skills_dir() {
 }
 
 install_antigravity() {
+  local dst="${HOME}/.gemini/config/plugins/ui-ux-studio"
+
   if [[ $MODE == "uninstall" ]]; then
     if command -v agy >/dev/null 2>&1; then
       agy plugin uninstall ui-ux-studio || true
-    else
-      rm -rf "${HOME}/.gemini/config/plugins/ui-ux-studio"
     fi
+    rm -rf "$dst"
     echo "✔ Antigravity: uninstalled ui-ux-studio"
     return
   fi
 
-  if command -v agy >/dev/null 2>&1; then
-    agy plugin install "${SCRIPT_DIR}"
-  else
-    local dst="${HOME}/.gemini/config/plugins/ui-ux-studio"
+  if [[ $USE_LINK -eq 1 ]]; then
     mkdir -p "$(dirname "$dst")"
     rm -rf "$dst"
-    if [[ $USE_LINK -eq 1 ]]; then
-      ln -s "${SCRIPT_DIR}" "$dst"
-    else
-      cp -R "${SCRIPT_DIR}" "$dst"
-      rm -rf "${dst}/.git"
-    fi
+    ln -s "${SCRIPT_DIR}" "$dst"
+    echo "✔ Antigravity: linked plugin ui-ux-studio -> ${dst}"
+  elif command -v agy >/dev/null 2>&1; then
+    agy plugin install "${SCRIPT_DIR}"
+    echo "✔ Antigravity: installed plugin ui-ux-studio"
+  else
+    mkdir -p "$(dirname "$dst")"
+    rm -rf "$dst"
+    cp -R "${SCRIPT_DIR}" "$dst"
+    rm -rf "${dst}/.git"
+    echo "✔ Antigravity: installed plugin ui-ux-studio -> ${dst}"
   fi
-  echo "✔ Antigravity: installed plugin ui-ux-studio"
 }
 
 install_standard() {

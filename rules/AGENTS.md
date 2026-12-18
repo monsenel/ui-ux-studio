@@ -1,10 +1,14 @@
-# UI/UX & Persian RTL Guardrails
+# UI/UX Studio Guardrails & Skill Routing
 
 Whenever generating, editing, or reviewing frontend UI code:
 
-1. **HARD GATE — Ask Style Before Coding:** Check for `.agents/ui-contract.yaml` in the project root first. If it exists, follow its `UI_CONTRACT` automatically. If NO contract exists and the user has NOT explicitly named their desired visual style/theme/colors in their prompt, **STOP and invoke `ui-discovery` to ask the user what visual style, theme (Light/Dark), and accent they want—and WAIT for their answer before writing any UI code.** Never silently invent a default style.
-2. **Anti-AI-Slop Art Direction:** Never generate the generic "AI SaaS template" (dark `#090d16` background + neon emerald/purple glow + centered pill eyebrow badge above every heading + 2x2 bento w/ fake mini-charts + 3/4-col identical dark rounded cards + glowing center pricing card). Vary section structures, use daylight/paper surfaces by default unless dark mode is requested, prefer hairline dividers and typographic hierarchy over repetitive card boxes, and show real interactive specimens instead of fake mockups.
-3. **UX Discipline:** Follow `ux-master-architect` standards—at most ONE primary CTA per viewport/card, all 6 UI states (Ideal, Empty, Loading, Overflow, Error, Restricted), and Undo toast instead of confirmation modals for reversible actions.
-4. **CSS Logical Properties Only:** For RTL/Persian UIs, strictly use logical properties (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`). Ban hardcoded `ml-*`, `mr-*`, `pl-*`, `pr-*`, `left-*`, `right-*`.
-5. **BiDi & Typography:** Force `dir="ltr"` on emails, URLs, phones, OTPs, IBANs, and code tokens. Never apply `italic` or positive `letter-spacing` to Persian text.
-6. **Contrast & A11y:** Maintain ≥4.5:1 text contrast, visible `:focus-visible` rings, and ≥44×44px touch targets on mobile.
+1. **HARD GATE — Ask Style Before Coding:** Check for `.agents/ui-contract.yaml` or a current `DESIGN.md` in the project root first. If one exists, follow it automatically. If NEITHER exists and the user has NOT explicitly named their desired visual style/theme/colors in their prompt, **STOP and invoke `ui-discovery` to propose tailored visual directions (plus theme, accent, motion feel, and optional live HTML playground) and WAIT for the user's reply before writing any UI code.** Never silently invent a default style.
+2. **Skill Routing (Load at most 1–2 relevant skills per task):**
+   - Starting new UI or picking style → `ui-discovery` → `ux-master-architect`
+   - UX architecture, forms/tables, 6 states, Persian RTL/Jalali → `ux-master-architect`
+   - Animations, transitions, springs, micro-interactions → `ui-motion-craft`
+   - Reviewing/auditing existing UI code or writing fix plans → `ui-audit`
+3. **Subject-Grounded Anti-AI-Slop:** Derive palette, typography, and layout from the brief's real subject matter with ONE clear `boldness_anchor`. Reject both Gen-1 slop (dark `#090d16` + neon glow + eyebrow pill spam + repetitive bento/icon-box cards) and Gen-2 slop (automatic warm cream + artificial `01/02/03` numbering on non-sequential content + `→` on every button).
+4. **UX & Motion Discipline:** At most ONE primary CTA per viewport/card, all 6 UI states (Ideal, Empty, Loading, Overflow, Error, Restricted), and Undo toast instead of confirmation modals for reversible actions. Never use `transition: all` / `transition-all`, `ease-in` on entering UI, `scale(0)`, or layout-property transitions (`width`/`height`/`top`/`left`).
+5. **CSS Logical Properties & BiDi:** For RTL/Persian UIs, strictly use logical properties (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`, `margin-inline-*`, `padding-inline-*`). Force `dir="ltr"` on emails, URLs, phones, OTPs, IBANs, and code tokens. Never apply `italic` or positive `letter-spacing` to Persian text.
+6. **Contrast & A11y:** Maintain ≥4.5:1 text contrast, visible `:focus-visible` rings, ≥44×44px touch targets on mobile, and `prefers-reduced-motion: reduce` support.

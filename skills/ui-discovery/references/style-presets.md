@@ -1,23 +1,33 @@
-# Curated Art Directions & Style Presets (Anti-AI-Slop)
+# Subject-Grounded Art Direction Calibration (Anti-AI-Slop)
 
-Never default to the generic "dark background + neon emerald/purple glow + eyebrow pill + 2x2 bento + 3-col dark cards" AI SaaS template. Choose an authentic art direction grounded in typography, whitespace, and real content structure:
+Do NOT stamp the same preset onto every project. Derive visual choices from the **subject matter, industry, materials, and audience** of the brief. Use these archetypes only as starting ingredients to customize for the user's specific domain.
 
-## 1. Landing Page
-- **Preset A (Editorial Daylight — Recommended):** `Apple HIG / Swiss inspired` + `Warm Paper & Crisp Ink (Light)` + `Editorial Asymmetric Layout` (large confident typography, generous whitespace, hairline dividers, varied section rhythms—no card-grid repetition).
-- **Preset B (Swiss Technical Precision):** `Custom` + `Swiss Style (High Contrast Light)` + `Strict Typographic Grid` (monochrome ink + 1 sharp brand accent, sharp or subtle `4px–8px` radii, real interactive demo or live specimen instead of fake dashboard mockups).
-- **Preset C (Bold Independent Brand):** `Custom` + `Neo-Brutalism or Tactile Paper` + `Asymmetric Narrative Flow` (distinct editorial voice, expressive scale contrast, zero generic icon-in-a-box grids).
+> **Cliché Warning (Both Generations of AI Slop):**
+> - **Gen-1 Slop:** `#090d16` dark canvas + neon emerald/cyan/violet glow + centered pill eyebrow badges + identical 2×2 bento / 3-col dark cards + glowing center pricing card.
+> - **Gen-2 Slop:** Warm cream `#faf9f6` + serif display + terracotta accent + `1px` hairlines everywhere + artificial `01 / 02 / 03` numbering on non-sequential content + `→` appended to every button + ALL-CAPS tracked eyebrows.
+>
+> Any of these traits can be valid when the **subject or user explicitly calls for it**, but never use them as an unthinking default.
 
-## 2. Full Website / E-Commerce
-- **Preset A (Warm Editorial Commerce — Recommended):** `Custom Minimal (Polaris inspired)` + `Warm Daylight Minimalism` + `Editorial + Product Showcase` (photo/product-first, clean hairline borders, calm pricing).
-- **Preset B (Swiss Catalog):** `Custom` + `Swiss Style` + `Modular Index Grid` (scannable specs, crisp `tabular-nums`, zero decorative glow).
-- **Preset C (Playful Consumer):** `Material 3` + `Soft Tactile / Clay accents` + `Guided Flow` (friendly warmth, used sparingly on key hero cards—not every element).
+---
 
-## 3. Admin Panel / SaaS Dashboard
-- **Preset A (Crisp Operational Daylight — Recommended):** `Custom Minimal (Linear/Stripe Light / Carbon inspired)` + `Minimalism` + `Operational Workspace` (dense scannable tables, hairline borders `#e2e8f0`, zero marketing bloat or glow effects).
-- **Preset B (Swiss Data Console):** `Custom` + `Swiss Style (High Contrast)` + `Strict Modular Grid` (sharp hierarchy, `tabular-nums`, calm semantic tints).
-- **Preset C (Soft Mica Depth):** `Fluent Design` + `Subtle Frosted Header/Sidebar` + `Operational Grid` (keep forms and tables strictly flat and high-contrast).
+## Starting Ingredients by Surface
 
-## 4. User Panel / Client Portal
-- **Preset A (Calm Daylight Workspace — Recommended):** `Material 3 / Apple HIG` + `Warm Minimalism` + `Focused Single-Column + Side Nav` (clear task focus, breathing room, zero badge clutter).
-- **Preset B (Clean Utility Portal):** `Custom Minimal` + `Minimalism` + `Structured List & Detail Drawer` (hairline-separated lists instead of heavy nested cards).
-- **Preset C (Friendly Consumer App):** `Custom` + `Soft Tactile` + `Guided Card Flow` (clean warmth with strict 1-CTA-per-view discipline).
+### 1. Landing Page
+- **Subject-First Editorial:** Confident asymmetric typography anchored by the most characteristic artifact of the subject (a live interactive demo, real product specimen, or bespoke visual)—not a generic stat-row hero.
+- **Technical / Precision Grid:** High-contrast monochrome ink + 1 sharp accent, tight `4px–8px` radii, real interactive sandbox/code/calculator instead of fake dashboard mockups.
+- **Expressive Brand / Neo-Brutalist:** Intentional bold color contrast, expressive scale contrast, asymmetric rhythm, and 1 unmistakable focal point.
+
+### 2. Full Website / E-Commerce
+- **Product-First Commerce:** Photography and real product details lead; calm typography, crisp `tabular-nums` for prices, zero decorative glow or badge soup.
+- **Structured Catalog / Index:** Scannable specification rows, sticky comparison headers, clear filter chips with result counts.
+- **Warm Tactile Consumer:** Friendly proportions, soft depth reserved for key interactive moments (never card-inside-card nesting).
+
+### 3. Admin Panel / SaaS Dashboard
+- **Crisp Operational Daylight:** High-legibility flat surfaces, hairline borders, `tabular-nums`, sticky table headers, hover-revealed row actions, `crisp` motion (near-instant on frequent actions).
+- **Matte Dark Engineering:** Flat matte dark surfaces (`#111315` / `#181b1f`), crisp `1px` borders, restrained semantic colors, **zero neon glow**.
+- **Fluent / Subtle Depth:** Subtle translucent sidebar/header if requested, while keeping dense forms and tables strictly flat and ≥4.5:1 contrast.
+
+### 4. User Panel / Client Portal
+- **Calm Focused Workspace:** Single-column or side-nav + content layout, generous breathing room, 1 Primary CTA per view.
+- **Structured List & Detail Drawer:** Hairline-separated list items opening a slide-over detail drawer instead of modal-on-modal stacking.
+- **Guided Tactile Flow:** Warm approachable microcopy, clear progress, and forgiving Undo-based interactions.

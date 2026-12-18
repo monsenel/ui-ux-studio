@@ -25,31 +25,48 @@
       --radius: 16px;
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
       --border-w: 1px;
+      --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    [data-theme="warm-paper"] {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --surface-2: #f3f1eb;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #d6d3cd;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
     }
 
     [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #273449;
-      --accent-soft: rgba(99, 102, 241, 0.18);
-      --danger: #f87171;
+      /* Matte Dark Engineering — zero neon glow */
+      --bg: #111315;
+      --surface: #181b1f;
+      --surface-2: #22262c;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --border: #2f353e;
+      --danger: #fca5a5;
       --danger-soft: rgba(239, 68, 68, 0.16);
-      --success: #4ade80;
+      --success: #86efac;
       --success-soft: rgba(34, 197, 94, 0.16);
-      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
     }
 
     /* Accent palettes (WCAG AA >= 4.5:1 with white text) */
-    [data-accent="indigo"] { --accent: #4338ca; --accent-hover: #3730a3; }
-    [data-accent="emerald"] { --accent: #047857; --accent-hover: #065f46; }
-    [data-accent="rose"] { --accent: #be123c; --accent-hover: #9f1239; }
-    [data-accent="slate"] { --accent: #0f172a; --accent-hover: #1e293b; }
-    [data-theme="dark"][data-accent="slate"] { --accent: #e2e8f0; --accent-hover: #cbd5e1; --accent-text: #0f172a; }
+    [data-accent="indigo"] { --accent: #4338ca; --accent-hover: #3730a3; --accent-soft: #eef2ff; }
+    [data-accent="emerald"] { --accent: #047857; --accent-hover: #065f46; --accent-soft: #ecfdf5; }
+    [data-accent="rose"] { --accent: #be123c; --accent-hover: #9f1239; --accent-soft: #fff1f2; }
+    [data-accent="orange"] { --accent: #c2410c; --accent-hover: #9a3412; --accent-soft: #fff7ed; }
+    [data-accent="slate"] { --accent: #0f172a; --accent-hover: #1e293b; --accent-soft: #f1f5f9; }
 
-    /* Editorial Daylight (Warm Paper & Crisp Ink — Anti-AI-Slop default) */
+    [data-theme="dark"][data-accent="indigo"] { --accent-soft: rgba(99, 102, 241, 0.18); }
+    [data-theme="dark"][data-accent="emerald"] { --accent-soft: rgba(16, 185, 129, 0.18); }
+    [data-theme="dark"][data-accent="rose"] { --accent-soft: rgba(244, 63, 94, 0.18); }
+    [data-theme="dark"][data-accent="orange"] { --accent-soft: rgba(249, 115, 22, 0.18); }
+    [data-theme="dark"][data-accent="slate"] { --accent: #e2e8f0; --accent-hover: #cbd5e1; --accent-text: #0f172a; --accent-soft: rgba(226, 232, 240, 0.14); }
+
+    /* Visual Styles */
     [data-style="editorial"] .preview-canvas {
       background: #faf9f6;
       color: #18181b;
@@ -61,18 +78,37 @@
     [data-style="editorial"] .p-card {
       background: transparent;
       border: none;
-      border-top: 1px solid #d6d3cd;
+      border-block-start: 1px solid #d6d3cd;
       border-radius: 0;
       box-shadow: none;
       padding: 18px 4px;
     }
     [data-theme="dark"][data-style="editorial"] .p-card {
-      border-top-color: #2e2e2b;
+      border-block-start-color: #2e2e2b;
       color: #f4f4f0;
     }
     [data-style="editorial"] .p-btn-primary { border-radius: 6px; }
 
-    /* Visual Styles */
+    [data-style="matte-dark"] .preview-canvas {
+      background: #111315;
+      color: #f4f4f5;
+      border-color: #2f353e;
+    }
+    [data-style="matte-dark"] .p-card {
+      background: #181b1f;
+      border: 1px solid #2f353e;
+      border-radius: 10px;
+      box-shadow: none;
+      color: #f4f4f5;
+    }
+    [data-style="matte-dark"] .p-muted { color: #a1a1aa; }
+    [data-style="matte-dark"] .p-input {
+      background: #111315;
+      border-color: #323842;
+      color: #f4f4f5;
+    }
+    [data-style="matte-dark"] th, [data-style="matte-dark"] td { border-block-end-color: #2a3038; }
+
     [data-style="glass"] .preview-canvas {
       background: linear-gradient(135deg, #312e81 0%, #4338ca 48%, #0284c7 100%);
       color: #ffffff;
@@ -139,11 +175,11 @@
     }
 
     [data-style="swiss"] .preview-canvas { background: #f8fafc; }
-    [data-theme="dark"][data-style="swiss"] .preview-canvas { background: #090d16; }
+    [data-theme="dark"][data-style="swiss"] .preview-canvas { background: #141619; }
     [data-style="swiss"] .p-card {
       border-radius: 0;
       border: 1px solid var(--border);
-      border-top: 4px solid #dc2626;
+      border-block-start: 4px solid var(--accent);
       box-shadow: none;
     }
     [data-style="swiss"] .p-btn-primary { border-radius: 0; }
@@ -162,22 +198,23 @@
     .container { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; display: grid; gap: 24px; }
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
-      padding-bottom: 16px; border-bottom: 1px solid var(--border);
+      padding-block-end: 16px; border-block-end: 1px solid var(--border);
     }
     .title-group h1 { margin: 0; font-size: 1.45rem; font-weight: 800; line-height: 1.4; }
     .title-group p { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
 
     .controls {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;
       background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
     }
     .ctrl { display: flex; flex-direction: column; gap: 6px; }
-    .ctrl label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .ctrl label, .ctrl .ctrl-label { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
     .ctrl select, .pill-row button {
       font-family: inherit; font-size: 0.85rem;
       background: var(--surface-2); color: var(--text);
       border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px;
       min-height: 40px; cursor: pointer;
+      transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
     }
     .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill-row button.active {
@@ -196,7 +233,8 @@
 
     .preview-canvas {
       border-radius: 20px; border: 1px solid var(--border); padding: 24px;
-      background: var(--surface-2); display: grid; gap: 20px; transition: background 0.2s ease;
+      background: var(--surface-2); display: grid; gap: 20px;
+      transition: background-color 200ms var(--ease-out);
     }
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
     .main-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
@@ -221,13 +259,15 @@
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
       font-family: inherit; font-size: 0.9rem;
     }
-    .p-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .p-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 4px; }
     .p-btn-primary {
       min-height: 44px; padding: 0 18px; border: none; border-radius: 10px;
       background: var(--accent); color: var(--accent-text); font-family: inherit;
       font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      transition: background-color 140ms var(--ease-out), transform 120ms var(--ease-out);
     }
     .p-btn-primary:hover { background: var(--accent-hover); }
+    .p-btn-primary:active { transform: scale(0.98); }
     .p-btn-secondary {
       min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 10px;
       background: transparent; color: inherit; font-family: inherit; font-size: 0.88rem;
@@ -235,7 +275,7 @@
     }
 
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { padding: 10px 8px; text-align: start; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    th, td { padding: 10px 8px; text-align: start; border-block-end: 1px solid var(--border); font-variant-numeric: tabular-nums; }
     th { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
 
     .contract-box {
@@ -244,15 +284,21 @@
     }
     .contract-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     pre {
-      margin: 0; padding: 14px; border-radius: 12px; background: #0f172a; color: #e2e8f0;
-      font-size: 0.84rem; line-height: 1.55; overflow-x: auto; direction: ltr; text-align: left;
+      margin: 0; padding: 14px; border-radius: 12px; background: #141619; color: #e4e4e7;
+      font-size: 0.84rem; line-height: 1.55; overflow-x: auto; direction: ltr; text-align: start;
     }
     .toast {
       position: fixed; inset-block-end: 20px; inset-inline-end: 20px;
-      background: #0f172a; color: #ffffff; padding: 10px 16px; border-radius: 10px;
-      font-size: 0.86rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+      background: #181b1f; color: #ffffff; padding: 10px 16px; border-radius: 10px;
+      font-size: 0.86rem; font-weight: 600; opacity: 0; pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
     }
-    .toast.show { opacity: 1; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
@@ -260,10 +306,9 @@
     <header class="topbar">
       <div class="title-group">
         <h1 id="t-title">استودیو پیش‌نمایش زنده UI/UX</h1>
-        <p id="t-sub">سبک بصری، تم، جهت و دیزاین سیستم را زنده تست کنید و قرارداد UI_CONTRACT را مستقیم در چت کپی کنید.</p>
+        <p id="t-sub">سبک بصری، تم، جهت، رنگ و حس حرکتی را زنده تست کنید و قرارداد UI_CONTRACT را مستقیم در چت کپی کنید.</p>
       </div>
       <div class="pill-row">
-        <button id="btn-theme" type="button">حالت تیره / روشن</button>
         <button id="btn-dir" type="button">RTL / LTR</button>
       </div>
     </header>
@@ -279,6 +324,27 @@
         </select>
       </div>
       <div class="ctrl">
+        <label for="sel-theme">تم (Theme Mode)</label>
+        <select id="sel-theme">
+          <option value="light">روشن (Light)</option>
+          <option value="warm-paper">کاغذی گرم (Warm Paper)</option>
+          <option value="dark">تیرهٔ مات (Matte Dark)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <label for="sel-style">سبک بصری (Visual Style)</label>
+        <select id="sel-style">
+          <option value="editorial">۱. Editorial Daylight</option>
+          <option value="swiss">۲. Swiss Precision</option>
+          <option value="minimal">۳. Crisp Minimalism</option>
+          <option value="matte-dark">۴. Matte Dark Engineering</option>
+          <option value="brutal">۵. Neo-Brutalism</option>
+          <option value="clay">۶. Soft Tactile / Clay</option>
+          <option value="glass">۷. Subtle Glass</option>
+          <option value="neumorphism">۸. Neumorphism</option>
+        </select>
+      </div>
+      <div class="ctrl">
         <label for="sel-ds">دیزاین سیستم (Design System)</label>
         <select id="sel-ds">
           <option value="Custom">Custom Minimal</option>
@@ -289,32 +355,29 @@
         </select>
       </div>
       <div class="ctrl">
-        <label for="sel-style">سبک بصری (Visual Style)</label>
-        <select id="sel-style">
-          <option value="editorial">۱. Editorial Daylight (پیش‌فرض ضدکلیشه)</option>
-          <option value="swiss">۲. Swiss Precision</option>
-          <option value="minimal">۳. Crisp Minimalism</option>
-          <option value="brutal">۴. Neo-Brutalism</option>
-          <option value="clay">۵. Soft Tactile / Clay</option>
-          <option value="glass">۶. Subtle Glass</option>
-          <option value="neumorphism">۷. Neumorphism</option>
-        </select>
-      </div>
-      <div class="ctrl">
         <label for="sel-layout">چیدمان (Layout)</label>
         <select id="sel-layout">
-          <option value="Editorial Asymmetric">Editorial Asymmetric</option>
-          <option value="Operational">Operational Workspace</option>
+          <option value="Operational Workspace">Operational Workspace</option>
+          <option value="Asymmetric Narrative">Asymmetric Narrative</option>
           <option value="Structured Index">Structured Index Grid</option>
-          <option value="Bento KPIs">Bento KPIs Only</option>
+          <option value="Guided Flow">Guided Flow</option>
         </select>
       </div>
       <div class="ctrl">
-        <label>رنگ اصلی (Accent)</label>
-        <div class="pill-row" id="accent-pills">
+        <label for="sel-motion">حس حرکتی (Motion)</label>
+        <select id="sel-motion">
+          <option value="crisp">فوری و رسمی (Crisp)</option>
+          <option value="tactile">نرم و تکتایل (Tactile)</option>
+          <option value="minimal">مینیمال (Minimal)</option>
+        </select>
+      </div>
+      <div class="ctrl">
+        <span id="accent-label" class="ctrl-label">رنگ اصلی (Accent)</span>
+        <div class="pill-row" id="accent-pills" role="group" aria-labelledby="accent-label">
           <button type="button" data-accent="indigo" class="active">نیلی</button>
           <button type="button" data-accent="emerald">زمردی</button>
           <button type="button" data-accent="rose">زرشکی</button>
+          <button type="button" data-accent="orange">نارنجی</button>
           <button type="button" data-accent="slate">ذغالی</button>
         </div>
       </div>
@@ -405,32 +468,43 @@
   <script>
     const styleNames = {
       editorial: 'Editorial Daylight',
-      swiss: 'Swiss',
-      minimal: 'Minimalism',
+      swiss: 'Swiss Precision',
+      minimal: 'Crisp Minimalism',
+      'matte-dark': 'Matte Dark Engineering',
       glass: 'Subtle Glass',
       neumorphism: 'Neumorphism',
       brutal: 'Neo-Brutalism',
       clay: 'Soft Tactile'
     };
 
+    const themeNames = {
+      light: 'Light',
+      'warm-paper': 'Warm Paper',
+      dark: 'Matte Dark'
+    };
+
     const root = document.documentElement;
     const selSurface = document.getElementById('sel-surface');
+    const selTheme = document.getElementById('sel-theme');
     const selDs = document.getElementById('sel-ds');
     const selStyle = document.getElementById('sel-style');
     const selLayout = document.getElementById('sel-layout');
+    const selMotion = document.getElementById('sel-motion');
     const warnBanner = document.getElementById('warn-banner');
     const contractOut = document.getElementById('contract-out');
     const toast = document.getElementById('toast');
+    let toastTimer = null;
 
     function update() {
       const styleKey = selStyle.value;
       const surface = selSurface.value;
-      const theme = root.dataset.theme === 'dark' ? 'Dark' : 'Light';
+      const themeKey = selTheme.value;
       const direction = root.dir === 'rtl' ? 'RTL (Persian)' : 'LTR';
       const accent = root.dataset.accent;
       root.dataset.style = styleKey;
+      root.dataset.theme = themeKey;
 
-      let guardrailNote = 'WCAG 2.2 AA contrast & CSS logical properties enforced';
+      let guardrailNote = 'WCAG 2.2 AA contrast, CSS logical properties & motion discipline enforced';
       if (surface === 'Admin Panel' && (styleKey === 'neumorphism' || styleKey === 'glass')) {
         warnBanner.textContent = '⚠️ هشدار خوانایی: برای جداول و فرم‌های پرتراکم پنل ادمین، بهتر است فرم‌ها و جداول Minimal بمانند و سبک انتخابی فقط در کارت‌های KPI یا هدر استفاده شود.';
         warnBanner.classList.add('show');
@@ -447,18 +521,14 @@
         `  design_system: "${selDs.value}"`,
         `  visual_style: "${styleNames[styleKey]}"`,
         `  layout_style: "${selLayout.value}"`,
-        `  theme_mode: "${theme}"`,
+        `  theme_mode: "${themeNames[themeKey]}"`,
         `  accent: "${accent}"`,
+        `  motion_personality: "${selMotion.value}"`,
         `  guardrail_notes: "${guardrailNote}"`
       ].join('\n');
     }
 
-    [selSurface, selDs, selStyle, selLayout].forEach(el => el.addEventListener('change', update));
-
-    document.getElementById('btn-theme').addEventListener('click', () => {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      update();
-    });
+    [selSurface, selTheme, selDs, selStyle, selLayout, selMotion].forEach(el => el.addEventListener('change', update));
 
     document.getElementById('btn-dir').addEventListener('click', () => {
       root.dir = root.dir === 'rtl' ? 'ltr' : 'rtl';
@@ -487,7 +557,8 @@
         ta.remove();
       }
       toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2500);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
     });
 
     update();
