@@ -116,6 +116,24 @@ export function Bad() {
         rules = {f["rule"] for f in findings}
         self.assertEqual(rules, {"A11Y-FOCUS", "FA-TYPO"})
 
+    def test_persian_orthography_and_rtl_double_flip(self) -> None:
+        tsx = """
+export function Notice() {
+  return (
+    <div className="flex flex-row-reverse">
+      <p>سفارش شما ثبت شده است, آيا مطمئن هستيد?</p>
+      <span>این گزینه فعال می‌باشد و در راستای بهبود است</span>
+    </div>
+  );
+}
+"""
+        findings = self._audit("Notice.tsx", tsx)
+        rules = {f["rule"] for f in findings}
+        self.assertIn("RTL-DOUBLE-FLIP", rules)
+        self.assertIn("FA-ARABIC-CHAR", rules)
+        self.assertIn("FA-PUNCT", rules)
+        self.assertIn("FA-AI-PROSE", rules)
+
     def test_clean_component_has_zero_findings(self) -> None:
         tsx = """
 export function Good() {

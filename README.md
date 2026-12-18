@@ -11,7 +11,7 @@
 Modular UI/UX design studio plugin and skill bundle with native **Persian / RTL / Jalali** support, **WCAG 2.2 AA** accessibility enforcement, **UI motion craft**, and **evidence-backed auditing**.  
 Compatible with **Antigravity**, **OpenCode**, **Pi / Pi Desktop**, **Z-Code**, and **DeepSeek Harness (DSH)**.
 
-## What's Included (v2.0.0)
+## What's Included (v2.1.0)
 - **`ui-discovery`** (`skills/ui-discovery/SKILL.md`): Subject-grounded 1–2 round discovery wizard that **always asks and waits for the user** before UI coding (unless `.agents/ui-contract.yaml` or `DESIGN.md` already locks the style). Proposes 3 tailored visual directions for the user's domain, captures theme/accent/motion personality and `boldness_anchor`, includes an **offline interactive HTML Style Playground** (`preview-template.html`), and generates WCAG-verified **Design Tokens** (`tokens-template.css`).
 - **`ux-master-architect`** (`skills/ux-master-architect/SKILL.md`): End-to-end UX architecture, Steve Krug & Nielsen's 10 Heuristics, Click/Field Budget, all 6 mandatory UI states, Two-Pass Anti-AI-Slop Self-Critique (`references/anti-ai-slop.md`), natural **Persian UX microcopy** (`references/persian-microcopy.md`), WCAG 2.2 AA, and Persian RTL / BiDi / Jalali standards.
 - **`ui-motion-craft`** (`skills/ui-motion-craft/SKILL.md`): Frequency-based animation discipline (0–100ms on 100+/day actions), real-world `ease-out` / spring physics (`references/motion-rules.md`), interruptibility, compositor-only performance, and `prefers-reduced-motion` accessibility.
@@ -72,7 +72,7 @@ python3 -m unittest discover -s skills/ui-audit/scripts -p 'test_*.py' -v
 پلاگین و مجموعه اسکیل ماژولار طراحی UI/UX تعاملی با پشتیبانی بومی از **فارسی، RTL و تقویم جلالی**، استاندارد **WCAG 2.2 AA**، **فیزیک حرکت (Motion Craft)** و **ممیزی مبتنی بر شواهد**.  
 سازگار با **Antigravity**، **OpenCode**، **Pi / Pi Desktop**، **Z-Code** و **DeepSeek Harness (DSH)**.
 
-## محتویات (نسخهٔ ۲.۰.۰)
+## محتویات (نسخهٔ ۲.۱.۰)
 - **`ui-discovery`** (`skills/ui-discovery/SKILL.md`): ویزارد تطبیقی ۱ تا ۲ مرحله‌ای که **همیشه قبل از کدنویسی از کاربر می‌پرسد و منتظر پاسخ می‌ماند** (مگر `.agents/ui-contract.yaml` یا `DESIGN.md` از قبل ثبت شده باشد). ۳ جهت بصری اختصاصی متناسب با موضوع پروژه پیشنهاد می‌دهد، تم، رنگ، حس حرکتی و `boldness_anchor` را ثبت می‌کند و **Playground تعاملی آفلاین HTML** (`preview-template.html`) و **Design Tokens** (`tokens-template.css`) دارد.
 - **`ux-master-architect`** (`skills/ux-master-architect/SKILL.md`): معماری UX، قوانین Krug و Nielsen، هر ۶ وضعیت اجباری UI، فرایند دو مرحله‌ای ضدکلیشهٔ AI (`references/anti-ai-slop.md`)، بانک **ریزمتن‌های طبیعی فارسی** (`references/persian-microcopy.md`)، دسترسی‌پذیری WCAG 2.2 AA و استانداردهای فارسی/RTL/جلالی.
 - **`ui-motion-craft`** (`skills/ui-motion-craft/SKILL.md`): استانداردهای فیزیک حرکت و انیمیشن (نقشهٔ تکرار تعامل، منحنی‌های `ease-out` و Spring، قابل قطع بودن انیمیشن، پرفورمنس GPU و `prefers-reduced-motion`).

@@ -40,6 +40,17 @@ RE_PERSIAN = re.compile(r"""[\u0600-\u06FF]""")
 RE_FA_BAD_TYPO = re.compile(
     r"""(?<![\w-])(?:italic|tracking-wide|tracking-wider|tracking-widest)(?![\w-])"""
 )
+RE_ARABIC_FA_CHAR = re.compile(r"""[\u064a\u0643\u0649\u0660-\u0669]""")
+RE_FA_LATIN_PUNCT = re.compile(
+    r"""[\u0600-\u06FF]\s*[,;?]\s+[\u0600-\u06FF]|[\u0600-\u06FF]\?"""
+)
+RE_FA_AI_PROSE = re.compile(
+    r"""(?:می[\u200c ]?باشد|لازم به ذکر است|شایان ذکر است|انجام پذیرفت|در راستای)"""
+)
+RE_ROW_REVERSE = re.compile(
+    r"""(?<![\w-])flex-row-reverse(?![\w-])|flex-direction\s*:\s*row-reverse\b""",
+    re.IGNORECASE,
+)
 
 # Motion craft patterns
 RE_TRANSITION_ALL = re.compile(
@@ -128,6 +139,50 @@ def audit_file(path: Path, root: Path) -> list[dict]:
                 "line": idx,
                 "message": "Applies italic or positive letter-spacing to Persian text (breaks cursive glyph connections).",
                 "fix": "Remove italic and tracking-wide* classes from Persian text.",
+            })
+
+        # 3b. P1: Arabic ي/ك/ى or Arabic-Indic digits ٠-٩ in Persian UI text
+        if RE_ARABIC_FA_CHAR.search(line) and not is_css:
+            findings.append({
+                "severity": "P1",
+                "rule": "FA-ARABIC-CHAR",
+                "file": rel,
+                "line": idx,
+                "message": "Uses Arabic ي/ك/ى or Arabic-Indic digits (٠-٩) instead of Persian ی/ک and ۰-۹.",
+                "fix": "Replace Arabic ي/ك/ى with Persian ی/ک and convert digits to Persian ۰-۹.",
+            })
+
+        # 3c. P2: Latin punctuation (, ; ?) inside Persian prose
+        if RE_FA_LATIN_PUNCT.search(line) and not is_css:
+            findings.append({
+                "severity": "P2",
+                "rule": "FA-PUNCT",
+                "file": rel,
+                "line": idx,
+                "message": "Uses Latin punctuation (, ; ?) inside Persian UI text.",
+                "fix": "Use Persian punctuation (، ؛ ؟) instead of Latin , ; ?.",
+            })
+
+        # 3d. P2: Bureaucratic / AI-sounding Persian phrasing in UI copy
+        if RE_FA_AI_PROSE.search(line) and not is_css:
+            findings.append({
+                "severity": "P2",
+                "rule": "FA-AI-PROSE",
+                "file": rel,
+                "line": idx,
+                "message": "Uses stiff bureaucratic/AI-sounding Persian phrasing (e.g., می‌باشد / لازم به ذکر است).",
+                "fix": "Use natural, concise Persian UI microcopy (e.g., است instead of می‌باشد; drop filler phrases).",
+            })
+
+        # 3e. P2: flex-row-reverse double-flip risk in RTL
+        if RE_ROW_REVERSE.search(line):
+            findings.append({
+                "severity": "P2",
+                "rule": "RTL-DOUBLE-FLIP",
+                "file": rel,
+                "line": idx,
+                "message": "Uses row-reverse (dir=\"rtl\" already mirrors flex rows and row-reverse often causes a double-flip).",
+                "fix": "Use standard flex-row and let dir=\"rtl\" mirror naturally unless deliberate visual reversal is required.",
             })
 
         # 4. P1: Motion — transition: all / transition-all
